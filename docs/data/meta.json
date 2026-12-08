@@ -1,0 +1,33 @@
+{
+  "title": "Bad Apple!! — Executable JavaScript",
+  "totalFrames": 6568,
+  "engineTotalFrames": 6568,
+  "fps": 30,
+  "cols": 160,
+  "rows": 60,
+  "bytesPerFrame": 1200,
+  "rawBytes": 7881600,
+  "gzipBytes": 826655,
+  "durationSec": 218.933333,
+  "engineConfig": {
+    "cols": 160,
+    "rows": 60,
+    "threshold": 128,
+    "invert": false,
+    "barWidth": 24,
+    "antiMoireWeight": 26
+  },
+  "stats": {
+    "totalStatementsExecuted": 1793049,
+    "totalVmOps": 482116,
+    "aggregateFrameHashXor": "0xE68E1367",
+    "zeroErrorsVerified": true
+  },
+  "integrity": {
+    "sourceVideoFile": "badapple.mp4",
+    "sourceVideoSha256": "9d44b57e816866a6f73d27c1b0d03b6fb27d187945fbf4513e884b9a987bfaa7",
+    "rawMaskSha256": "61a3a06dde8c83b4b25bb03b41fcd71fb0b1393891412f933597140b3a54d61b",
+    "gzipMaskSha256": "408a82b37a2e9e4fd7664cdc3c220d38c4f3f8e780b391f900dace1354d2edb3"
+  },
+  "builtAt": "2026-12-08T09:19:36.596Z"
+}

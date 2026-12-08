@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bad Apple!! — Executable JavaScript Verification Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e1e1e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='800' font-size='16' fill='%23f7df1e' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top VS Code Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="traffic-dots" aria-hidden="true">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="brand-group">
+        <h1 class="brand-title">Bad Apple!!</h1>
+        <span class="brand-sub" id="header-subtitle">Executable JavaScript · 160×60 · 30 fps · 0 Errors</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill pill-ok" id="dataset-badge">Loading dataset…</span>
+      <button class="btn btn-sm" id="btn-share-link" type="button" title="Copy direct URL to this frame">Copy Frame Link</button>
+    </div>
+  </header>
+
+  <!-- Streaming Gzip Decompression Progress Banner -->
+  <section id="loader-banner">
+    <div class="loader-row">
+      <span id="loader-label">Streaming &amp; decompressing ./data/frames.bin.gz via DecompressionStream('gzip')…</span>
+      <span id="loader-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="loader-fill"></div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Workspace -->
+  <main class="workspace">
+    <!-- Left Column: 160x60 Syntax-Highlighted Code View + Transport -->
+    <section class="editor-column">
+      <div class="editor-tabbar">
+        <div class="editor-tab">
+          <span class="js-badge">JS</span>
+          <span id="editor-tab-name">frame_0000.js</span>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-sm btn-active" id="btn-zoom-toggle" type="button" title="Toggle Auto-Fit vs 1:1 Scrollable View">View: Auto-Fit</button>
+          <button class="btn btn-sm" id="btn-spaces-toggle" type="button" title="Visually highlight 0x20 ASCII spaces">Show 0x20 Spaces</button>
+          <button class="btn btn-sm btn-primary" id="btn-copy-iife-top" type="button">Copy Executable JS (IIFE)</button>
+        </div>
+      </div>
+
+      <div class="code-viewport" id="code-viewport">
+        <div class="code-stage" id="code-stage">
+          <div class="code-gutter" id="code-gutter" aria-hidden="true"></div>
+          <pre class="code-pre" id="code-pre">Loading 160×60 executable JavaScript frame…</pre>
+        </div>
+      </div>
+
+      <div class="transport-panel">
+        <div class="scrubber-row">
+          <input type="range" id="timeline-slider" min="0" max="6567" value="0" aria-label="Frame scrubber" />
+        </div>
+        <div class="transport-controls">
+          <div class="btn-group">
+            <button class="btn btn-primary" id="btn-play" type="button" disabled>Play (Space)</button>
+            <button class="btn" id="btn-prev-10" type="button" disabled title="-10 frames">-10</button>
+            <button class="btn" id="btn-prev" type="button" disabled title="Previous frame (ArrowLeft)">Prev</button>
+            <button class="btn" id="btn-next" type="button" disabled title="Next frame (ArrowRight)">Next</button>
+            <button class="btn" id="btn-next-10" type="button" disabled title="+10 frames">+10</button>
+          </div>
+          <div class="jump-group">
+            <label class="field-label">
+              Frame
+              <input class="mono-input" type="number" id="frame-input" min="0" max="6567" value="0" />
+            </label>
+            <label class="field-label">
+              Time
+              <input class="mono-input" type="text" id="time-input" value="00:00.000" placeholder="MM:SS.mmm" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Metrics, Live Browser Execution Proof & Batch Verifier -->
+    <aside class="inspector-column">
+      <!-- Frame Metrics Card -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <span>Frame Telemetry</span>
+          <span id="frame-dim-label">160×60 · 9,600 chars</span>
+        </div>
+        <div class="panel-body">
+          <div class="timer-and-status">
+            <div class="timer-box">
+              <span class="micro-label">Elapsed Time</span>
+              <div id="elapsed-display">00:00.000</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="micro-label">Frame</span>
+              <span class="metric-val" id="metric-frame">0</span>
+              <span class="metric-sub" id="metric-frame-total">/ 6,568</span>
+            </div>
+            <div class="metric-card">
+              <span class="micro-label">Coverage</span>
+              <span class="metric-val" id="metric-coverage">0.0%</span>
+              <span class="metric-sub" id="metric-chars">0 / 9,600 B</span>
+            </div>
+            <div class="metric-card">
+              <span class="micro-label">Statements</span>
+              <span class="metric-val" id="metric-stmts">0</span>
+              <span class="metric-sub" id="metric-runs">0 runs</span>
+            </div>
+            <div class="metric-card">
+              <span class="micro-label">VM Errors</span>
+              <span class="metric-val val-ok" id="metric-errors">0</span>
+              <span class="metric-sub" id="metric-verified">VERIFIED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Execution Proof Card -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <span>Live Browser Execution Proof</span>
+          <span id="exec-engine-badge">new Function()</span>
+        </div>
+        <div class="panel-body">
+          <div class="exec-actions">
+            <button class="btn btn-ok" id="btn-run-frame" type="button" disabled>Run Frame</button>
+            <button class="btn btn-primary" id="btn-copy-iife" type="button" disabled>Copy Executable JS (IIFE)</button>
+            <button class="btn" id="btn-copy-raw" type="button" disabled>Copy Raw 160×60</button>
+          </div>
+
+          <div id="toast-bar">Select or scrub any frame to inspect &amp; execute live in your browser.</div>
+
+          <div class="kv-table">
+            <div class="kv-row">
+              <span class="kv-key">Execution Status</span>
+              <span class="kv-val val-ok" id="proof-status">0 Errors · VERIFIED</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Execution Time</span>
+              <span class="kv-val" id="proof-time">0.000 ms</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Executed Statements</span>
+              <span class="kv-val" id="proof-stmts">0</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Ops Counter (n)</span>
+              <span class="kv-val" id="proof-ops">0</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Rolling FNV-1a Hash (h)</span>
+              <span class="kv-val" id="proof-hash">0x811C9DC5</span>
+            </div>
+          </div>
+
+          <div class="return-preview" id="proof-return">// Live return value from new Function('n','h','b','f','p', rawCode)</div>
+
+          <p class="hint-text">
+            Click <strong>Copy Executable JS (IIFE)</strong>, open your browser's DevTools Console (<code>F12</code> or <code>Cmd+Opt+J</code>), paste the silhouette, and press <code>Enter</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Batch Skeptic Verifier Card -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <span>Client-Side Batch Audit</span>
+          <span id="batch-meta-hash">SHA-256 Verified</span>
+        </div>
+        <div class="panel-body">
+          <div class="exec-actions">
+            <button class="btn" id="btn-verify-random" type="button" disabled>Verify Random 100</button>
+            <button class="btn" id="btn-verify-all" type="button" disabled>Verify All Frames</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="batch-progress-fill"></div>
+          </div>
+          <div class="batch-result" id="batch-output">Ready — Run an in-browser audit to compile and execute frames via new Function() and verify 0x20 background purity.</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Bottom VS Code Status Bar -->
+  <footer class="statusbar">
+    <div class="sb-left">
+      <span><span class="status-dot"></span><span id="sb-status">0 Errors · Verified</span></span>
+      <span>Pure 0x20 ASCII Whitespace Background · Zero Comments</span>
+    </div>
+    <div class="sb-right">
+      <span id="sb-coords">Ln 60, Col 160</span>
+      <span>Shortcuts: Space (Play/Pause) · ←/→ (±1f) · Shift+←/→ (±30f)</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
